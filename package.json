@@ -1,0 +1,18 @@
+{
+  "name": "strata-palette",
+  "version": "1.0.0",
+  "description": "A ⌘K command palette as one dependency-free web component: fuzzy search, nested pages, recents, full keyboard and screen-reader support.",
+  "type": "module",
+  "main": "src/strata.js",
+  "exports": {
+    ".": "./src/strata.js",
+    "./fuzzy": "./src/fuzzy.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test",
+    "size": "node scripts/size.mjs"
+  },
+  "keywords": ["command-palette", "cmdk", "web-component", "custom-element", "fuzzy-search", "keyboard", "accessibility"],
+  "license": "MIT"
+}

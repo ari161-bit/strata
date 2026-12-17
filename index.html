@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="noir">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strata: a ⌘K command palette in one custom element</title>
+  <meta name="description" content="Strata is a dependency-free ⌘K command palette web component with fuzzy ranking, nested pages, recents and full keyboard and screen-reader support. About 8 KB gzipped." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:title" content="Strata" />
+  <meta property="og:description" content="A ⌘K command palette in one dependency-free custom element." />
+  <meta property="og:image" content="https://ari161-bit.github.io/strata/media/palette.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M8 11h16M8 16h12M8 21h8' stroke='%23d8b46a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site/site.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Strata home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16M8 16h12M8 21h8" /></svg>
+      Strata
+    </a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#api">API</a>
+      <a href="#theming">Theming</a>
+      <a href="https://github.com/ari161-bit/strata">GitHub ↗</a>
+    </nav>
+    <button class="kbd-btn" type="button" data-open aria-label="Open command palette"><kbd class="mod">⌘</kbd><kbd>K</kbd></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Web component · MIT · v1.0</p>
+      <h1>Every action,<br /><em>one keystroke</em> away.</h1>
+      <p class="lede">Strata is a ⌘K command palette in a single custom element. Fuzzy ranking that understands word starts, nested pages, recents, and real accessibility. No framework and no dependencies, in about 8&nbsp;KB gzipped.</p>
+      <div class="cta">
+        <button class="btn primary" type="button" data-open>Try it: press <kbd class="mod">⌘</kbd><kbd>K</kbd></button>
+        <a class="btn ghost" href="#install">Install</a>
+      </div>
+
+      <button class="keycap-stage" type="button" data-open aria-label="Open command palette">
+        <span class="keycap"><span class="mod">⌘</span></span>
+        <span class="plus">+</span>
+        <span class="keycap"><span>K</span></span>
+      </button>
+      <p class="hint">Works with <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux. Try typing <code>gti</code>, <code>cr</code> or <code>theme</code>.</p>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title"><span>01</span> Features</h2>
+      <div class="grid">
+        <article>
+          <h3>Ranking that reads like you do</h3>
+          <p>An O(m·n) dynamic-programming matcher rewards word starts, camelCase humps and consecutive runs, so <code>gs</code> finds <em>Git Status</em> before <em>settin<b>gs</b></em>.</p>
+        </article>
+        <article>
+          <h3>Nested pages</h3>
+          <p>Give a command <code>children</code> and it opens a page with a breadcrumb. Children can be loaded lazily with an async function. <kbd>Backspace</kbd> on an empty input goes back.</p>
+        </article>
+        <article>
+          <h3>Recents, remembered</h3>
+          <p>Add the <code>recents</code> attribute and the last five commands appear first, stored in <code>localStorage</code> under a key you choose.</p>
+        </article>
+        <article>
+          <h3>Accessible by default</h3>
+          <p>A native modal <code>&lt;dialog&gt;</code> with an ARIA combobox and listbox, <code>aria-activedescendant</code>, a polite live region for result counts, and focus returned to where it was.</p>
+        </article>
+        <article>
+          <h3>Yours to style</h3>
+          <p>Ten CSS custom properties cover colour, radius, width and type. <code>::part()</code> hooks reach every element in the shadow DOM. Reduced motion is respected.</p>
+        </article>
+        <article>
+          <h3>Framework-free</h3>
+          <p>One ES module. It works in plain HTML, React, Vue, Svelte, Astro or Rails views, anywhere custom elements do.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <h2 class="section-title"><span>02</span> Install</h2>
+      <div class="two">
+        <div>
+          <h3>From a CDN</h3>
+          <p>Import the module straight from this repository through jsDelivr.</p>
+          <pre><code id="install-snippet">&lt;script type="module"
+  src="https://cdn.jsdelivr.net/gh/ari161-bit/strata@main/src/strata.js"&gt;
+&lt;/script&gt;</code></pre>
+          <h3>Or vendor it</h3>
+          <p>Copy <code>src/strata.js</code> and <code>src/fuzzy.js</code> into your project. That's the whole library.</p>
+        </div>
+        <div>
+          <h3>Use it</h3>
+          <pre><code>&lt;strata-palette recents placeholder="Search or jump to…"&gt;&lt;/strata-palette&gt;
+
+&lt;script type="module"&gt;
+  const palette = document.querySelector('strata-palette');
+  palette.commands = [
+    { id: 'new', title: 'New document', group: 'File',
+      shortcut: ['⌘', 'N'], run: () =&gt; createDoc() },
+    { id: 'theme', title: 'Change theme…', group: 'View',
+      children: [
+        { id: 'dark',  title: 'Dark',  run: () =&gt; setTheme('dark') },
+        { id: 'light', title: 'Light', run: () =&gt; setTheme('light') },
+      ] },
+  ];
+&lt;/script&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="section">
+      <h2 class="section-title"><span>03</span> API</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Kind</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr id="api-commands"><td><code>commands</code></td><td>property</td><td>Array of command objects (see below). Setting it while open re-renders.</td></tr>
+            <tr id="api-open"><td><code>open()</code> · <code>close()</code> · <code>toggle()</code></td><td>method</td><td>Show or hide the palette. Focus returns to the previously focused element on close.</td></tr>
+            <tr id="api-isopen"><td><code>isOpen</code></td><td>property</td><td>Read-only boolean.</td></tr>
+            <tr id="api-clear"><td><code>clearRecents()</code></td><td>method</td><td>Forget stored recent commands.</td></tr>
+            <tr id="api-hotkey"><td><code>hotkey</code></td><td>attribute</td><td>Comma-separated combos. Default <code>mod+k</code>, where <code>mod</code> is ⌘ on macOS and Ctrl elsewhere. Example: <code>mod+k, shift+/</code>.</td></tr>
+            <tr id="api-placeholder"><td><code>placeholder</code></td><td>attribute</td><td>Input placeholder on the root page.</td></tr>
+            <tr id="api-recents"><td><code>recents</code></td><td>attribute</td><td>Enable recents. An optional value sets the <code>localStorage</code> key.</td></tr>
+            <tr id="api-select"><td><code>strata-select</code></td><td>event</td><td>Fires before a command runs, with <code>detail.command</code> and <code>detail.path</code>. Call <code>preventDefault()</code> to cancel it.</td></tr>
+            <tr id="api-events"><td><code>strata-open</code> · <code>strata-close</code></td><td>event</td><td>Lifecycle events. Both bubble and are composed.</td></tr>
+            <tr id="api-footer"><td><code>slot="footer"</code></td><td>slot</td><td>Content placed at the right of the footer bar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">Command shape</h3>
+      <pre><code>{
+  id: string,            // stable, used for recents and events
+  title: string,         // shown and fuzzy-searched
+  subtitle?: string,     // dimmed secondary text
+  group?: string,        // section heading when the query is empty
+  keywords?: string[],   // extra search terms
+  shortcut?: string[],   // e.g. ['⌘', 'T'], display only
+  icon?: string,         // trusted SVG markup
+  disabled?: boolean,
+  children?: Command[] | () =&gt; Command[] | Promise&lt;Command[]&gt;,
+  placeholder?: string,  // placeholder on the child page
+  run?: (cmd, palette) =&gt; void | false | Promise&lt;void | false&gt;   // return false to stay open
+}</code></pre>
+    </section>
+
+    <section id="theming" class="section">
+      <h2 class="section-title"><span>04</span> Theming</h2>
+      <div class="two">
+        <div>
+          <p>Every colour and dimension is a custom property on the element, so a theme is a few lines of CSS. Pick one, then press <kbd class="mod">⌘</kbd><kbd>K</kbd>.</p>
+          <div class="themes" role="group" aria-label="Palette theme">
+            <button type="button" data-theme-btn="noir" aria-pressed="true"><span style="--a:#d8b46a;--b:#101113"></span>Noir</button>
+            <button type="button" data-theme-btn="ivory" aria-pressed="false"><span style="--a:#9a6b1f;--b:#fbf8f2"></span>Ivory</button>
+            <button type="button" data-theme-btn="tide" aria-pressed="false"><span style="--a:#62d8c4;--b:#0c1d20"></span>Tide</button>
+          </div>
+        </div>
+        <pre><code>strata-palette {
+  --strata-bg: #101113;
+  --strata-fg: #f2efe9;
+  --strata-muted: #8c8a85;
+  --strata-accent: #d8b46a;
+  --strata-border: rgba(255, 255, 255, .08);
+  --strata-hover: rgba(255, 255, 255, .055);
+  --strata-radius: 16px;
+  --strata-width: 640px;
+  --strata-backdrop: rgba(6, 6, 8, .55);
+  --strata-font: Inter, system-ui, sans-serif;
+}
+
+strata-palette::part(item) { min-height: 48px; }</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Strata · MIT License</span>
+    <a href="https://github.com/ari161-bit/strata">Source on GitHub ↗</a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <strata-palette recents="strata-demo:recents" placeholder="Search commands, sections and the API…">
+    <span slot="footer">Strata</span>
+  </strata-palette>
+
+  <script type="module" src="./site/demo.js"></script>
+</body>
+</html>
